@@ -10,9 +10,21 @@
 
 ## セグメント木 とは
 
+競技プログラミングにおいて、セグメント木は、長さ n の配列に対して、次の操作を以下の計算量で行うことができる二分木のデータ構造である。
+
+- 構築 O(n)
+- 一点更新 O(log n)
+- 区間取得 O(log n)
+
+セグメント木は完全二分木であるため、配列を用いて実装されることが多い。このとき、ノード i の子はノード 2i と 2i+1 となり、木を配列で表すことができる。
+また、区間に対する演算がモノイドであれば、総和・最大値・最小値などの様々な演算に対して、このデータ構造を用いることができる。
+
+この汎用性と計算量を抑えることができる点が、競技プログラミングにおいて多く用いられる理由である。
 
 
 ## TDD とは
+
+
 
 
 ## 実演
@@ -35,3 +47,6 @@
 - [AtCoder 鉄則本 A58 - RMQ (Range Maximum Queries)](https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bg)
 - [AtCoder 鉄則本 A59 - RSQ (Range Sum Queries)](https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bh)
 - [Canon TDD - Kent Beck](https://newsletter.kentbeck.com/p/canon-tdd)
+- 授業資料
+- [AC Library Segtree](https://atcoder.github.io/ac-library/production/document_ja/segtree.html)
+- [AAL Contest 001: Let's use segtree!](https://atcoder.jp/contests/aalc001/editorial/25872?lang=ja)
