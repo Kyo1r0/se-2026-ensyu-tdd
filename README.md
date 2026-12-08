@@ -40,9 +40,45 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 
 ## 実演
 
+### 作りたいもの
+
+競技プログラミングで使い回すことができるセグメント木のクラスを実装する。
+具体的には、演算部分を差し替えるだけで、A58 のような区間の最大値と、A59 のような区間の和の両方を求められるようにする。
+
+本演習では、鉄則本の A58・A59 の解答プログラムを参考にしつつ、演算と木の単位元をを外から渡せる一般的なセグメント木にする。
+
+そのために、次のような環境で実装する。
+
+- 実装：SegTree.cpp
+- テスト：SegTree-test.cpp
+- テスト自動化：GoogleTest
 
 
+### テストシナリオ
 
+長さ n の配列を扱うとする。各シナリオを1つずつテストにして実装を進める。
+
+構築
+- [ ] 構築直後は、どの区間を取得しても単位元が返る
+
+一点更新
+- [ ] a[p] を x に更新すると、区間 [p, p+1) の取得結果が x になる
+- [ ] 更新すると、その要素を含む区間の結果は変わり、含まない区間の結果は変わらない
+- [ ] 範囲外の p を渡すと不正な入力として扱われる
+
+区間取得
+- [ ] 複数の要素を更新したあと、op(a[l], ..., a[r-1]) が返る
+- [ ] 空区間 (l == r) では単位元が返る
+- [ ] 長さが2の冪でない配列でも正しく動く
+- [ ] l > r や r > n を渡すと不正な入力として扱われる
+
+演算の差し替え
+- [ ] op に max を渡すと、区間の最大値が返る
+
+正しさの検証
+- [ ] 愚直な実装と結果が一致する
+- [ ] A58・A59 のサンプル入出力と一致する
+- [ ] A58・A59 に提出して AC する
 
 
 ## 考察
@@ -61,3 +97,6 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 - 授業資料
 - [AC Library Segtree](https://atcoder.github.io/ac-library/production/document_ja/segtree.html)
 - [AAL Contest 001: Let's use segtree!](https://atcoder.jp/contests/aalc001/editorial/25872?lang=ja)
+- https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A58.cpp
+- https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A59.cpp
+- https://github.com/google/googletest
