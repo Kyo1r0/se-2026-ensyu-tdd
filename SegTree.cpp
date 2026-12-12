@@ -5,7 +5,8 @@ using namespace std;
 
 class SegTree{
     public:
-        explicit SegTree(int n){
+        SegTree(int n, int (*f)(int, int)){
+            this->op = f;
             size = 1;
             while(size<n)size *=2;
             dat.assign(size*2,0);
@@ -16,7 +17,7 @@ class SegTree{
             dat[p] = x;
             while(p >= 2){
                 p /= 2;
-                dat[p] = dat[2*p] + dat[2*p + 1];
+                dat[p] = op(dat[2*p],dat[2*p + 1]);
             }
         }
 
@@ -26,6 +27,7 @@ class SegTree{
         }
 
     private:
+        int (*op)(int, int);
         int size;
         vector<int> dat;
 
@@ -33,7 +35,7 @@ class SegTree{
             if(b <=l || r <= a) return 0;
             if(l <= a && b <= r)return dat[u];
             int m = (a + b) /2;
-            return prod(l,r,a,m,u*2)+prod(l,r,m,b,u*2+1);
+            return op(prod(l,r,a,m,u*2),prod(l,r,m,b,u*2+1));
         }
 };
 
