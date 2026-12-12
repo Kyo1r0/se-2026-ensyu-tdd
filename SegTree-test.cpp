@@ -44,3 +44,17 @@ TEST(SegTreeTest, WorksWhenSizeIsNotPowerOfTwo) {
     EXPECT_EQ(seg.prod(0, 5), 15); // a 要素の和
     EXPECT_EQ(seg.prod(3, 5), 9); // 4 + 5
 }
+
+// 演算として max を渡すと、区間の最大値が返る
+int op_max(int a, int b) { return std::max(a, b); }
+
+TEST(SegTreeTest, ProdReturnsMaxWhenOpIsMax) {
+    SegTree<int, op_max, 0> seg(4);
+    seg.set(0, 3);
+    seg.set(1, 1);
+    seg.set(2, 4);
+    seg.set(3, 1);  
+    EXPECT_EQ(seg.prod(0, 4), 4);
+    EXPECT_EQ(seg.prod(0, 2), 3);
+    EXPECT_EQ(seg.prod(3, 4), 1);
+}
