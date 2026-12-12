@@ -35,3 +35,12 @@ TEST(SegTreeTest,ProdOfEmptyRangeReturnsIdentity){
     seg.set(2,3);
     EXPECT_EQ(seg.prod(2,2), 0);
 }
+
+
+// 配列の長さが 2 のべき乗でなくとも正しく動く
+TEST(SegTreeTest, WorksWhenSizeIsNotPowerOfTwo) {
+    SegTree seg(5);
+    for (int i = 0; i < 5; i++) seg.set(i, i + 1);  // a = [1, 2, 3, 4, 5]
+    EXPECT_EQ(seg.prod(0, 5), 15); // a 要素の和
+    EXPECT_EQ(seg.prod(3, 5), 9); // 4 + 5
+}
