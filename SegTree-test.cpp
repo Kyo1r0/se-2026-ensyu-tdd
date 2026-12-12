@@ -7,3 +7,24 @@ TEST(SegTreeTest, ProdOfSingleElementReturnsSetValue) {
     seg.set(2, 5);
     EXPECT_EQ(seg.prod(2, 3), 5);
 }
+
+
+// 更新すると、その要素を含む区間の結果は変わり、含まない区間の結果は変わらない
+TEST(SegTreeTest, SetAffectsOnlyRangesContainingTheElement) {
+    SegTree seg(4);
+    seg.set(0, 1);
+    seg.set(1, 2);
+    seg.set(2, 3);
+    seg.set(3, 4);
+
+    // 更新前
+    EXPECT_EQ(seg.prod(0, 4), 10);  // a[1] を含む
+    EXPECT_EQ(seg.prod(2, 4), 7);   // a[1] を含まない
+    
+    
+    seg.set(1, 10);
+
+    // 更新後
+    EXPECT_EQ(seg.prod(0, 4), 18);  // a[1] を含む
+    EXPECT_EQ(seg.prod(2, 4), 7);   // a[1] を含まない
+}
