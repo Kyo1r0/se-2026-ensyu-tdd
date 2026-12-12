@@ -5,24 +5,36 @@ using namespace std;
 
 class SegTree{
     public:
-        explicit SegTree(int n) : a(n,0){}
+        explicit SegTree(int n){
+            size = 1;
+            while(size<n)size *=2;
+            dat.assign(size*2,0);
+        }
 
         void set(int p,int x){
-            a[p] = x;
+            p += size;
+            dat[p] = x;
+            while(p >= 2){
+                p /= 2;
+                dat[p] = dat[2*p] + dat[2*p + 1];
+            }
         }
 
 
-        int prod(int l,int r)const{
-            int sum = 0;
-            for(int i=l;i<r;i++){
-                sum += a[i];
-            }
-
-            return sum;
+        int prod(int l,int r){
+            return prod(l,r,0,size,1);
         }
 
     private:
-        std::vector<int> a;
+        int size;
+        vector<int> dat;
+
+        int prod(int l,int r,int a,int b,int u){
+            if(b <=l || r <= a) return 0;
+            if(l <= a && b <= r)return dat[u];
+            int m = (a + b) /2;
+            return prod(l,r,a,m,u*2)+prod(l,r,m,b,u*2+1);
+        }
 };
 
 
