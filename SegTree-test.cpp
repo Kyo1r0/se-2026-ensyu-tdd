@@ -28,3 +28,10 @@ TEST(SegTreeTest, SetAffectsOnlyRangesContainingTheElement) {
     EXPECT_EQ(seg.prod(0, 4), 18);  // a[1] を含む
     EXPECT_EQ(seg.prod(2, 4), 7);   // a[1] を含まない
 }
+
+// 空区間 (l == r) では単位元が返る
+TEST(SegTreeTest,ProdOfEmptyRangeReturnsIdentity){
+    SegTree seg(4);
+    seg.set(2,3);
+    EXPECT_EQ(seg.prod(2,2), 0);
+}
