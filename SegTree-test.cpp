@@ -1,6 +1,10 @@
 #include <gtest/gtest.h>
 #include <algorithm> 
+#include <random>
+#include <vector>
 #include "SegTree.cpp"
+
+using namespace std;
 
 int op_sum(int a,int b){ return a + b; }
 
@@ -71,4 +75,45 @@ TEST(SegTreeTest, ProdReturnsMaxOfNegativeValues) {
     seg.set(3, -1);  // a = [-3, -1, -4, -1]
     EXPECT_EQ(seg.prod(0, 2), -1);
     EXPECT_EQ(seg.prod(2, 3), -4);
+}
+
+
+
+// 愚直な実装 for 文で半区間をすべて線形に調べる。
+int naive_prod(vector<int>& a,int l, int r, int (*op)(int, int),int e){
+    int acc = e;
+    for(int i=l; i < r; i++){
+        acc = op(acc,a[i]);
+    }
+
+    return acc;
+}
+
+// 更新と、区間取得を行い愚直な実装と結果を比較する。
+void CheckAgainstNaive(int (*op)(int , int),int e){
+    int n= 20; //配列の長さ
+    SegTree seg(n,op,e);
+    vector<int> a(n,e);
+
+    for(int i=0;i<30;i++){
+        int p = (i+20)%20;
+        seg.set(p,i);
+        a[p] = i;
+    }
+
+    for(int l=0;l<n;l++){
+        for(int r=l+1;r<n;r++){
+            EXPECT_EQ(seg.prod(l,r), naive_prod(a,l,r,op,e));
+        }
+    }
+}
+
+
+// ランダムな操作列で、愚直な実装と結果が一致する
+TEST(SegTreeTest, SumMatchesNaiveOnRandomOperations) {
+    CheckAgainstNaive(op_sum, 0);
+}
+
+TEST(SegTreeTest, MaxMatchesNaiveOnRandomOperations) {
+    CheckAgainstNaive(op_max, INT_MIN);
 }
