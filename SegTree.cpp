@@ -27,6 +27,7 @@ class SegTree{
 
 
         int prod(int l,int r){
+            assert(0 <= l && l <= r && r <= n);
             return prod(l,r,0,size,1);
         }
 
