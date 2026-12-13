@@ -83,8 +83,8 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 - [✓] 提出用に1ファイルにまとめたコードが、A58・A59 のサンプルと一致する
 
 ### テストシナリオ外の確認
-- [ ] A58 に提出して AC する（提出 URL：　　　）
-- [ ] A59 に提出して AC する（提出 URL：　　　）
+- [✓] A58 に提出して AC する（提出 URL:https://atcoder.jp/contests/tessoku-book/submissions/81475294）
+- [✓] A59 に提出して AC する（提出 URL:https://atcoder.jp/contests/tessoku-book/submissions/81475300）
 
 
 ## 考察
