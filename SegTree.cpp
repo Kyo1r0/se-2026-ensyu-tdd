@@ -8,6 +8,7 @@ class SegTree{
     public:
         SegTree(int n, int (*f)(int, int),int indentity){
             this->op = f;
+            this-> n = n;
             this-> e = indentity;
             size = 1;
             while(size<n)size *=2;
@@ -15,6 +16,7 @@ class SegTree{
         }
 
         void set(int p,int x){
+            assert(0 <= p && p < n);  
             p += size;
             dat[p] = x;
             while(p >= 2){
@@ -30,6 +32,7 @@ class SegTree{
 
     private:
         int (*op)(int, int);
+        int n;
         int e;
         int size;
         vector<int> dat;
