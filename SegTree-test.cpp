@@ -127,3 +127,11 @@ TEST(SegTreeTest, ReturnsIdentityAfterBuildTree) {
     SegTree mx(10, op_max, INT_MIN);
     EXPECT_EQ(mx.prod(0, 10), INT_MIN);
 }
+
+
+// 範囲外の p を渡すと不正な入力として扱われる
+TEST(SegTreeTest,SetOutOfRangeIsRejected){
+    SegTree seg(5, op_sum,0);
+    EXPECT_DEATH(seg.set(-1,1), "Assertion");
+    EXPECT_DEATH(seg.set(5,1), "Assertion");
+}
