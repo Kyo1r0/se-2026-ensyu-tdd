@@ -150,18 +150,18 @@ TEST(SegTreeTest,ProdWithInvalidRangeISRejected){
 
 // A58 のサンプル入出力と一致する
 TEST(TessokuTest, A58Sample) {
-    istringstream cin("8 4\n1 3 16\n2 4 7\n1 5 13\n2 4 7\n");
-    ostringstream cout;
-    SolveA58(cin, cout);
-    EXPECT_EQ(cout.str(), "0\n13\n");
+    istringstream in("8 4\n1 3 16\n2 4 7\n1 5 13\n2 4 7\n");
+    ostringstream out;
+    SolveA58(in, out);
+    EXPECT_EQ(out.str(), "0\n13\n");
 }
 
 // A59 のサンプル入出力と一致する
 TEST(TessokuTest, A59Sample) {
-    istringstream cin("8 4\n1 3 16\n1 6 24\n2 4 8\n2 1 7\n");
-    ostringstream cout;
-    SolveA59(cin, cout);
-    EXPECT_EQ(cout.str(), "24\n40\n");
+    istringstream in("8 4\n1 3 16\n1 6 24\n2 4 8\n2 1 7\n");
+    ostringstream out;
+    SolveA59(in, out);
+    EXPECT_EQ(out.str(), "24\n40\n");
 }
 
 // A58 の提出用がサンプル入出力と一致する
