@@ -117,3 +117,13 @@ TEST(SegTreeTest, SumMatchesNaiveOnRandomOperations) {
 TEST(SegTreeTest, MaxMatchesNaiveOnRandomOperations) {
     CheckAgainstNaive(op_max, INT_MIN);
 }
+
+
+// 構築直後は、どの区間を取得しても単位元が返る
+TEST(SegTreeTest, ReturnsIdentityAfterBuildTree) {
+    SegTree sum(10, op_sum, 0);
+    EXPECT_EQ(sum.prod(0, 10), 0);
+
+    SegTree mx(10, op_max, INT_MIN);
+    EXPECT_EQ(mx.prod(0, 10), INT_MIN);
+}
