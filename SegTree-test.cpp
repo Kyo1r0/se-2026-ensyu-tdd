@@ -5,6 +5,7 @@
 #include <iostream>
 #include "SegTree.cpp"
 #include "Solver.cpp"
+#include "Submit-test.cpp"
 
 using namespace std;
 
@@ -161,4 +162,27 @@ TEST(TessokuTest, A59Sample) {
     ostringstream cout;
     SolveA59(cin, cout);
     EXPECT_EQ(cout.str(), "24\n40\n");
+}
+
+// A58 の提出用がサンプル入出力と一致する
+TEST(TessokuTest, SubmitA58Sample){
+    string exe = BuildSubmit("A58");
+    ASSERT_FALSE(exe.empty()); 
+
+    istringstream in("8 4\n1 3 16\n2 4 7\n1 5 13\n2 4 7\n");
+    ostringstream out;
+    Exec(exe, in, out);
+    EXPECT_EQ(out.str(), "0\n13\n");    
+}
+
+
+// A59 の提出用がサンプル入出力と一致する
+TEST(TessokuTest, SubmitA59Sample){
+    string exe = BuildSubmit("A59");
+    ASSERT_FALSE(exe.empty()); 
+
+    istringstream in("8 4\n1 3 16\n1 6 24\n2 4 8\n2 1 7\n");
+    ostringstream out;
+    Exec(exe, in, out);
+    EXPECT_EQ(out.str(), "24\n40\n");
 }
