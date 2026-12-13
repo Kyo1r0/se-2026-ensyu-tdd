@@ -1,15 +1,17 @@
 #include <iostream>
 #include <algorithm>
 #include <vector>
+#include <climits> 
 using namespace std;
 
 class SegTree{
     public:
-        SegTree(int n, int (*f)(int, int)){
+        SegTree(int n, int (*f)(int, int),int indentity){
             this->op = f;
+            this-> e = indentity;
             size = 1;
             while(size<n)size *=2;
-            dat.assign(size*2,0);
+            dat.assign(size*2,e);
         }
 
         void set(int p,int x){
@@ -28,11 +30,12 @@ class SegTree{
 
     private:
         int (*op)(int, int);
+        int e;
         int size;
         vector<int> dat;
 
         int prod(int l,int r,int a,int b,int u){
-            if(b <=l || r <= a) return 0;
+            if(b <=l || r <= a) return e;
             if(l <= a && b <= r)return dat[u];
             int m = (a + b) /2;
             return op(prod(l,r,a,m,u*2),prod(l,r,m,b,u*2+1));
