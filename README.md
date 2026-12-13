@@ -79,7 +79,7 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 
 正しさの検証
 - [✓] 愚直な実装と結果が一致する
-- [ ] A58・A59 のサンプル入出力と一致する
+- [✓] A58・A59 のサンプル入出力と一致する
 - [ ] A58・A59 に提出して AC する
 
 
@@ -93,8 +93,8 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 ## 6. 参考文献
 - [セグメント木 - Wikipedia](https://ja.wikipedia.org/wiki/%E3%82%BB%E3%82%B0%E3%83%A1%E3%83%B3%E3%83%88%E6%9C%A8)
 - 米田優峻『競技プログラミングの鉄則 アルゴリズム力と思考力を高める77の技術』マイナビ出版, 2022年, 8.8〜8.9章（pp.324–336）
-- [AtCoder 鉄則本 A58 - RMQ (Range Maximum Queries)](https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bg)
-- [AtCoder 鉄則本 A59 - RSQ (Range Sum Queries)](https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bh)
+- [AtCoder 鉄則本 A58 - RMQ (Range Maximum Queries)](https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bf)
+- [AtCoder 鉄則本 A59 - RSQ (Range Sum Queries)](https://atcoder.jp/contests/tessoku-book/tasks/tessoku_book_bg)
 - [Canon TDD - Kent Beck](https://newsletter.kentbeck.com/p/canon-tdd)
 - 授業資料
 - [AC Library Segtree](https://atcoder.github.io/ac-library/production/document_ja/segtree.html)
