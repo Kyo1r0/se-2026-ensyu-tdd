@@ -135,3 +135,11 @@ TEST(SegTreeTest,SetOutOfRangeIsRejected){
     EXPECT_DEATH(seg.set(-1,1), "Assertion");
     EXPECT_DEATH(seg.set(5,1), "Assertion");
 }
+
+// l > r や r > n を渡すと不正な入力として扱われる
+TEST(SegTreeTest,ProdWithInvalidRangeISRejected){
+    SegTree seg(5,op_sum,0);
+    EXPECT_DEATH(seg.prod(1,0),"Assertion");
+    EXPECT_DEATH(seg.prod(-1, 2), "Assertion");
+    EXPECT_DEATH(seg.prod(0,10),"Assertion");
+}
