@@ -80,6 +80,7 @@ TEST(SegTreeTest, ProdReturnsMaxOfNegativeValues) {
 
 
 // 愚直な実装 for 文で半区間をすべて線形に調べる。
+// 複数の要素を更新したあと、op(a[l], ..., a[r-1]) が返る
 int naive_prod(vector<int>& a,int l, int r, int (*op)(int, int),int e){
     int acc = e;
     for(int i=l; i < r; i++){
