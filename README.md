@@ -56,6 +56,120 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 
 各シナリオを1つずつテストにして実装を進める。
 
+### GoogleTest
+
+
+GoogleTest とは、C++ でテストを自動で行うことができるフレームワークである。
+始めにmakefile によってビルドを行い、それを実行することでテストすることができる。
+
+また、Google Test では次のようなマクロを使うことでテストを作ることができる。
+
+```C++
+TEST(TestSuiteName, TestName) {
+  int a = 1;
+  int b = 2;
+  EXPECT_EQ(a+b,2);
+}
+```
+
+`TEST` は、自動化したいテストの1つの単位である。`TestSuiteName` ではテストのグループのようなものの設定ができる。
+`TestName` ではそのグループのなかで、どのような名前のテストなのかを指定することができる。
+`{}` の中で、テストしたいメソッドを動かし、 Assetion を行う。
+
+
+本演習では、 GoogleTest の中で次の Assertions を利用した。
+
+#### EXPECT_EQ
+
+`EXPECT_EQ(val1, val2)` と書くことで、 `val1 == val2` であることを確認する。
+
+#### ASSERT_FALSE
+
+ASSERT_FALSE(condition) では、 condition が false であることを確認する。
+
+#### EXPECT_DEATH
+
+`EXPECT_DEATH(statement, matcher)` は、異常終了することを確認する。
+`satement` が `matcher` になっているかを見る。
+例えば、契約を書いたとき、契約違反をしたときに、正しくプログラムが停止するかのテストを行うことができる。
+
+### 利用した C++ の class や 関数
+
+プログラムの実装やテストを作成するうえで利用した、C++が提供しているクラスを抜粋して説明する。
+
+
+#### iostream
+
+標準入出力を提供するクラスである。
+`cin` や `cout` がそれに該当する。
+本レポートでも、これらを用いた。
+競技プログラミングにおいても、標準入力出力での入出力であることが求められるためである。
+
+##### 具体例
+
+次のプログラムでは、標準入力によって整数 `a`, `b` を受け取り、
+2倍したものを標準出力として出力する。
+
+```C++
+#include <iostream>
+
+int main(){
+    int a,b;
+    std::cin >> a >> b;
+    std::cout << 2*a << " " << 2*b << "\n";
+    return 0;
+}
+
+
+```
+
+
+#### fstream
+
+ファイル操作を取り扱うクラスである。
+提出するファイルを実行するときに、入出力ファイルを作成するために利用した。
+
+##### 具体例
+
+次のプログラムは、`ifstram`と`ofstream`を用いて、文字列を指定したファイルに保存し、そのファイルを読み込んで標準出力をするプログラムである。
+
+
+```C++
+#include <fstream>
+#include <iostream>
+#include <string>
+
+
+int main(){
+
+    {
+        std::ofstream greet("hello.txt");
+
+        
+        std::string h = "hello ";
+        std::string w = "world\n";
+
+        greet << h + w;
+    }
+
+    std::ifstream open("hello.txt");
+    std::cout << open.rdbuf() << "Software Engineering" << std::endl;
+}
+```
+
+`{}`は、デススタというオブジェクトを破壊する書き方である。
+これを用いることででくくった範囲では、書き出しを行っていることが明示的に理解することができる。
+このほかに、`close()`を呼び出してファイルを閉じるという書き方もある。
+
+### system
+
+引数で与えた文字列を、呼び出し元の環境で実行することできる。
+本演習では、提出するファイルを実行して動作を確認するテストを行うために利用した。
+
+
+
+
+
 
 ### テストシナリオ
 
@@ -106,3 +220,12 @@ TDD(テスト駆動開発)とは、KENT BECKが考案したソフトウェアの
 - https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A58.cpp
 - https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A59.cpp
 - https://github.com/google/googletest
+- https://google.github.io/googletest/
+- https://cpprefjp.github.io/reference/iostream.html
+- https://cpprefjp.github.io/reference/fstream.html
+- https://cpprefjp.github.io/reference/fstream/basic_filebuf/op_destructor.html
+- https://cpprefjp.github.io/reference/cstdlib/system.html
+- https://google.github.io/googletest/reference/assertions.html
+
+
+
