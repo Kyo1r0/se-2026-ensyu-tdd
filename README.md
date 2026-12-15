@@ -203,8 +203,112 @@ int main(){
 
 ## 考察
 
+### 正しさが保証されやすいか
 
-(AtCoder Libraryを使った場合との比較を議論していく。)
+正しさの保証は、作成したセグメント木クラスを利用したプログラムが正解として通過している以上、
+問題ないといえる。
+しかし、これは AC がジャッジ側のテストに通ったことを示すだけで、自分のテストが保証したことにはならないため、若干ずるい。
+そこで、本演習ではテストシナリオを先に書き、その1つ1つが通ることで、仕様を満たしていることを確認した。
+
+また、初めは、そのプログラムを提出して、AC(正解)を得るというのがあったが、
+外部サービスへのログインが必要で、自分では制御できないため、テストシナリオの対象からは外し、シナリオ外の確認とした。
+代わりに、提出用ファイルをビルドして、サンプルの入出力と一致するところまでは、自動テストにしている。
+一方で、https://github.com/Tatamo/atcoder-cli というものを使えば、提出まで自動化できる可能性がある。
+
+ただし、提出まで自動化できたとしても、手元でサンプルが合っているかを確かめられるため、自作のテストの価値は残る。
+提出は、結果が返るまで待つ必要があり、失敗したときも、WA(不正解) や TLE(実行時間制限の超過) と分かるだけで、どこが違うのかは分からない。
+一方、手元のテストは、すぐに結果が出て、期待した値と実際の値の違いも見える。
+
+ファジングやランダムテスト等は、完成までの時間の都合から、今回は行っていない。
+ただし、テストシナリオを先に作りそれに従いながら開発することで、あとから「もっと厳しいシナリオ」を追加できる。
+そのため、今回は、まず最小限のシナリオを最後まで通し切ることを優先した。
+
+
+### 仕様を読み取りやすいか
+
+これは、確認しやすい。テストシナリオの各部分がそれぞれのメソッドとコンストラクタに対応しているため、
+どういうことができるか？
+と聞かれたら、そのテストシナリオをみたらよいというのが良い点である。
+
+| 操作 | 対応するテストシナリオ |
+|---|---|
+| 構築 | 構築直後は、どの区間でも単位元が返る |
+| 一点更新 | 更新した値を取得できる / 含まない区間は変わらない / 範囲外は異常終了 |
+| 区間取得 | 区間の和 / 空区間は単位元 / 2の冪でない長さ / 不正な区間は異常終了 |
+| 演算の差し替え | max を渡すと最大値 / 負の値だけでも最大値 |
+
+
+TDD は、よく「いきなりコードを書き始めて、終わりが分からない」と批判される。
+Kent Beck は、この批判に対して、"You'll never know when you're done." と、原因は最初にテストリストを作る段階が見落とされているためであると指摘している。
+テストリストがあれば、リストの項目が全部済んだところが終わりになる。
+実際に今回も、リストに ✓ を付けたり、見送りの理由を書いたりすることで、区切りをつけることができた。
+
+テストシナリオにあることで、何ができるのかと、それに対応するテストが存在することは、仕様を読み取りやすいことを示している。
+また、仕様が増えたとしても、既存のテストに付け加えればよいので、仕様の追加には強い。
+一方で、インターフェースを変える場合は、既存のテストの書き換えが必要になる。
+実際に、コンストラクタに単位元を足したときは、既存のテストの呼び出しをすべて直した。ただし、期待値は変えていない。
+
+
+
+### ACL と比べてどうか
+
+ACL は手元で使うには、ダウンロードして include のパスを通す必要がある。
+一方で、今回の実装は、コピー＆ペーストをするだけで済むため、絶対的な手軽さがある。
+
+各操作の計算量は、提出して AC していることから、入力サイズに対する実行時間を満たしていることは分かる。
+一方で、テストで計算量を確かめてはいない。ただし、木の高さが log n であることから、set と prod は O(log n) であると説明できる。
+ACL は、構築 O(n)、set と prod が O(log n) と、ドキュメントに書いている。
+
+モノイドであるかという点や、単位元がその演算に対してのチェックができておらず、利用者側の責任になっている。
+これは ACL も同じで、モノイドの性質は確かめずに、使う側が保証する前提になっている。
+
+また、ACL の長さ n の制約は 0 <= n <= 10^8 であるが、
+本演習の実装は、長さの上限を決めていない。
+要素の型も int に固定しており、桁あふれについては特に言及していないので、大きな値を入れるときにバグが生じうる。
+ACL は型を選べるため、long long などにも変えられる。
+なお、和を求める A59 は x が 1000 以下、N が 10^5 以下なので、合計は int に収まる。
+
+### テストの範囲について
+
+今回のテストシナリオでは、system()関数を用いることで、
+file操作や、プログラムの実行ができるようになる。
+
+プログラムのテストというと、そのプログラム上でのメモリ操作のみで行うものだと思われがちであるが、
+むしろ、それを超えることができる点に優位さがあるといえる。
+一方で、g++ や sehll などの環境に依存し、実行が遅いという弱点もある。
+実際のソフトウェアでは、さらに多くの外部とのやり取りが加わるため、このようなテストの設計はより重要になる。
+
+例えば、
+
+
+```C++
+// A59 のサンプル入出力と一致する
+TEST(TessokuTest, A59Sample) {
+    istringstream in("8 4\n1 3 16\n1 6 24\n2 4 8\n2 1 7\n");
+    ostringstream out;
+    SolveA59(in, out);
+    EXPECT_EQ(out.str(), "24\n40\n");
+}
+```
+
+```C++
+// A59 の提出用がサンプル入出力と一致する
+TEST(TessokuTest, SubmitA59Sample){
+    string exe = BuildSubmit("A59");
+    ASSERT_FALSE(exe.empty()); 
+
+    istringstream in("8 4\n1 3 16\n1 6 24\n2 4 8\n2 1 7\n");
+    ostringstream out;
+    Exec(exe, in, out);
+    EXPECT_EQ(out.str(), "24\n40\n");
+}
+
+```
+
+この2つのテストは、同じA59のサンプルの入出力と一致するかをたしかめている。
+前者は、純粋に、セグメント木が正しく操作できるかに注目しているのに対して、
+後者のテストでは、その上で提出用のプログラムが作成できて正しく実行できたかまでを検証している。
+
 
 
 
@@ -217,15 +321,12 @@ int main(){
 - 授業資料
 - [AC Library Segtree](https://atcoder.github.io/ac-library/production/document_ja/segtree.html)
 - [AAL Contest 001: Let's use segtree!](https://atcoder.jp/contests/aalc001/editorial/25872?lang=ja)
-- https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A58.cpp
-- https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A59.cpp
-- https://github.com/google/googletest
-- https://google.github.io/googletest/
-- https://cpprefjp.github.io/reference/iostream.html
-- https://cpprefjp.github.io/reference/fstream.html
-- https://cpprefjp.github.io/reference/fstream/basic_filebuf/op_destructor.html
-- https://cpprefjp.github.io/reference/cstdlib/system.html
-- https://google.github.io/googletest/reference/assertions.html
-
-
-
+- [鉄則本 解答コード answer_A58.cpp - GitHub](https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A58.cpp)
+- [鉄則本 解答コード answer_A59.cpp - GitHub](https://github.com/E869120/kyopro-tessoku/blob/main/codes/cpp/chap08/answer_A59.cpp)
+- [google/googletest - GitHub](https://github.com/google/googletest)
+- [GoogleTest User's Guide](https://google.github.io/googletest/)
+- [iostream - cpprefjp C++日本語リファレンス](https://cpprefjp.github.io/reference/iostream.html)
+- [fstream - cpprefjp C++日本語リファレンス](https://cpprefjp.github.io/reference/fstream.html)
+- [basic_filebuf::デストラクタ - cpprefjp C++日本語リファレンス](https://cpprefjp.github.io/reference/fstream/basic_filebuf/op_destructor.html)
+- [system - cpprefjp C++日本語リファレンス](https://cpprefjp.github.io/reference/cstdlib/system.html)
+- [Assertions Reference - GoogleTest](https://google.github.io/googletest/reference/assertions.html)
